@@ -45,8 +45,8 @@ Container::make('post_meta', 'Projekt')
         Field::make('checkbox', 'pdf_ausblenden', 'PDF-Button ausblenden (wenn das ganze Dokument schon in der Galerie ist)'),
 
         Field::make('image', 'ergebnis_bild', 'Ergebnis-Bild (erstes Bild oben rechts)'),
-        Field::make('media_gallery', 'galerie', 'Weitere Bilder (Galerie mit Pfeilen)')
-            ->set_type(['image']),
+        Field::make('media_gallery', 'galerie', 'Weitere Bilder und Videos (Galerie mit Pfeilen)')
+            ->set_type(['image', 'video']),
         Field::make('complex', 'ergebnis_karten', 'Ergebnis-Karten')
             ->set_layout('grid')
             ->set_collapsed(true)

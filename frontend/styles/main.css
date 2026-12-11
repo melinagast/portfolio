@@ -487,3 +487,6 @@ main:has(> [data-module="kontaktformular"]) .card-form { grid-column: 2; grid-ro
 .video-embed > button.has-still::before, .video-embed > button.has-still .play, .video-embed > button.has-still .vhint { display: none; }
 .video-item .video-embed:has(> button.has-still) figcaption { display: none; }
 .video-embed > button.has-still:hover { filter: brightness(1.08); }
+
+/* Videos im Slider */
+.top-img .slides video { flex: 0 0 100%; width: 100%; scroll-snap-align: center; object-fit: contain; aspect-ratio: 4 / 3; max-height: 72vh; background: transparent; display: block; }

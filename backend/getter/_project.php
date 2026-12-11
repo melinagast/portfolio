@@ -23,7 +23,12 @@ function get_project_by_id(int $id): array {
         'pdf' => carbon_get_post_meta($id, 'pdf_ausblenden') ? '' : (carbon_get_post_meta($id, 'pdf') ?: ''),
         'ergebnis_bild' => $image('ergebnis_bild', 'xl'),
         'ergebnis_karten' => carbon_get_post_meta($id, 'ergebnis_karten') ?: [],
-        'galerie' => array_values(array_filter(array_map(fn($gid) => get_media_by_id($gid, 'xl'), carbon_get_post_meta($id, 'galerie') ?: []))),
+        'galerie' => array_values(array_filter(array_map(function ($gid) {
+            if (wp_attachment_is('video', $gid)) {
+                return ['src' => wp_get_attachment_url($gid), 'alt' => get_post_meta($gid, '_wp_attachment_image_alt', true) ?: get_the_title($gid), 'video' => true];
+            }
+            return get_media_by_id($gid, 'xl');
+        }, carbon_get_post_meta($id, 'galerie') ?: []))),
         'prozess_bild' => $image('prozess_bild', 'xl'),
         'prozess_text' => carbon_get_post_meta($id, 'prozess_text'),
         'prozess_schritte' => carbon_get_post_meta($id, 'prozess_schritte') ?: [],

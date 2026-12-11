@@ -46,7 +46,11 @@ if ($links || $p['pdf']) {
                 <figure class="top-img" data-slider>
                     <div class="slides">
                         <?php foreach ($slides as $n => $sl) : ?>
-                            <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
+                            <?php if (!empty($sl['video'])) : ?>
+                                <video src="<?= esc_url($sl['src']) ?>" controls playsinline preload="metadata" aria-label="<?= esc_attr($sl['alt']) ?>"></video>
+                            <?php else : ?>
+                                <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
                     <?php if (count($slides) > 1) : ?>
