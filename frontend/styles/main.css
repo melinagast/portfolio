@@ -482,3 +482,8 @@ main:has(> [data-module="kontaktformular"]) .card-form { grid-column: 2; grid-ro
 .top-media .top-img { position: relative; top: auto; }
 .top-media .project-links { padding: 0; }
 @media (max-width: 900px) { .top-media { position: relative; top: auto; } }
+
+/* Filmkachel mit Standbild: nur das Bild, ohne Play-Symbol, Hinweis und Bildunterschrift */
+.video-embed > button.has-still::before, .video-embed > button.has-still .play, .video-embed > button.has-still .vhint { display: none; }
+.video-item .video-embed:has(> button.has-still) figcaption { display: none; }
+.video-embed > button.has-still:hover { filter: brightness(1.08); }
