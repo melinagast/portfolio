@@ -47,7 +47,7 @@ if ($links || $p['pdf']) {
                     <div class="slides">
                         <?php foreach ($slides as $n => $sl) : ?>
                             <?php if (!empty($sl['video'])) : ?>
-                                <video src="<?= esc_url($sl['src']) ?>" controls playsinline preload="metadata" aria-label="<?= esc_attr($sl['alt']) ?>"></video>
+                                <div class="vslide"><video src="<?= esc_url($sl['src']) ?>" playsinline loop preload="metadata" aria-label="<?= esc_attr($sl['alt']) ?>"></video><span class="vplay" aria-hidden="true"></span></div>
                             <?php else : ?>
                                 <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
                             <?php endif; ?>

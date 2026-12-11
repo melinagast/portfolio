@@ -154,6 +154,20 @@ document.querySelectorAll('[data-slider]').forEach(function (box) {
   if (next) next.addEventListener('click', function () { go(1); });
   track.addEventListener('scroll', update);
   update();
+  // Videos: Klick startet/stoppt, beim Weiterblättern wird pausiert
+  track.querySelectorAll('.vslide').forEach(function (s) {
+    var v = s.querySelector('video');
+    v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+    v.addEventListener('play', function () { s.classList.add('playing'); });
+    v.addEventListener('pause', function () { s.classList.remove('playing'); });
+  });
+  track.addEventListener('scroll', function () {
+    var k = idx();
+    Array.prototype.forEach.call(track.children, function (c, j) {
+      var v = c.querySelector && c.querySelector('video');
+      if (v && j !== k && !v.paused) v.pause();
+    });
+  });
 });
 
 // YouTube erst nach Klick laden (datensparsam, youtube-nocookie)
