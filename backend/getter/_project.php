@@ -21,6 +21,7 @@ function get_project_by_id(int $id): array {
         'links' => carbon_get_post_meta($id, 'links') ?: [],
         'ergebnis_bild' => $image('ergebnis_bild', 'xl'),
         'ergebnis_karten' => carbon_get_post_meta($id, 'ergebnis_karten') ?: [],
+        'galerie' => array_values(array_filter(array_map(fn($gid) => get_media_by_id($gid, 'xl'), carbon_get_post_meta($id, 'galerie') ?: []))),
         'prozess_bild' => $image('prozess_bild', 'xl'),
         'prozess_text' => carbon_get_post_meta($id, 'prozess_text'),
         'prozess_schritte' => carbon_get_post_meta($id, 'prozess_schritte') ?: [],

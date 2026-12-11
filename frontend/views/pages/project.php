@@ -6,7 +6,8 @@ $has_process = $p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte'
 $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['mitarbeit'] ?: '']);
 ?>
 <main data-page="project">
-    <section class="project-top<?= $p['ergebnis_bild'] ? ' has-img' : '' ?>">
+    <?php $slides = array_values(array_filter(array_merge([$p['ergebnis_bild']], $p['galerie']))); ?>
+    <section class="project-top<?= $slides ? ' has-img' : '' ?>">
         <div class="top-text">
             <div class="head-text">
                 <p class="tags"><?= implode('<br>', array_map('esc_html', $sub)) ?></p>
@@ -25,8 +26,19 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
                 </div>
             <?php endif; ?>
         </div>
-        <?php if ($p['ergebnis_bild']) : ?>
-            <figure class="top-img"><img src="<?= esc_url($p['ergebnis_bild']['src']) ?>" alt="<?= esc_attr($p['ergebnis_bild']['alt']) ?>"></figure>
+        <?php if ($slides) : ?>
+            <figure class="top-img" data-slider>
+                <div class="slides">
+                    <?php foreach ($slides as $n => $sl) : ?>
+                        <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
+                    <?php endforeach; ?>
+                </div>
+                <?php if (count($slides) > 1) : ?>
+                    <button type="button" class="s-btn prev" aria-label="Vorheriges Bild">←</button>
+                    <button type="button" class="s-btn next" aria-label="Nächstes Bild">→</button>
+                    <span class="s-count" aria-live="polite">1 / <?= count($slides) ?></span>
+                <?php endif; ?>
+            </figure>
         <?php endif; ?>
     </section>
 

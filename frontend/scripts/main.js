@@ -137,3 +137,15 @@ try { if (document.querySelector('.site-intro')) sessionStorage.setItem('intro',
   })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close() })
 })()
+
+// Bildgalerie auf Projektseiten
+document.querySelectorAll('[data-slider]').forEach(function (box) {
+  var track = box.querySelector('.slides');
+  var count = box.querySelector('.s-count');
+  var n = track.children.length;
+  function go(d) { var i = Math.round(track.scrollLeft / track.clientWidth) + d; i = (i + n) % n; track.scrollTo({ left: i * track.clientWidth }); }
+  var prev = box.querySelector('.prev'), next = box.querySelector('.next');
+  if (prev) prev.addEventListener('click', function () { go(-1); });
+  if (next) next.addEventListener('click', function () { go(1); });
+  track.addEventListener('scroll', function () { if (count) count.textContent = (Math.round(track.scrollLeft / track.clientWidth) + 1) + ' / ' + n; });
+});
