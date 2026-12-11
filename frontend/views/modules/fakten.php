@@ -38,30 +38,5 @@ $used = [];
         </div>
     <?php endif; ?>
 
-    <?php foreach ($used as $f) : ?>
-        <div class="pop" id="pop-<?= (int) $f['id'] ?>" role="dialog" aria-modal="true" aria-labelledby="pop-t-<?= (int) $f['id'] ?>" hidden>
-            <div class="pop-card">
-                <button type="button" class="close" data-pop-close>Schliessen</button>
-                <h3 id="pop-t-<?= (int) $f['id'] ?>"><?= esc_html($f['title']) ?></h3>
-                <?php if ($f['beschreibung']) : ?><p><?= nl2br(esc_html($f['beschreibung'])) ?></p><?php endif; ?>
-                <?php if ($f['schwerpunkte']) : ?>
-                    <p class="focus"><strong>Schwerpunkte:</strong> <?= esc_html(implode(', ', array_column($f['schwerpunkte'], 'titel'))) ?></p>
-                <?php endif; ?>
-                <?php if ($f['projekte']) : ?>
-                    <div>
-                        <h4>Projekte dazu</h4>
-                        <div class="pop-projects">
-                            <?php foreach ($f['projekte'] as $p) : ?>
-                                <a href="<?= esc_url($p['link']) ?>">
-                                    <span class="thumb"><?php if (!empty($p['img'])) : ?><img src="<?= esc_url($p['img']['src']) ?>" alt="" loading="lazy"><?php endif; ?></span>
-                                    <?= esc_html($p['title']) ?>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-                <a class="all fl" href="<?= esc_url(home_url('/arbeitsfelder/')) ?>">Alle Arbeitsfelder ansehen</a>
-            </div>
-        </div>
-    <?php endforeach; ?>
+    <?php foreach ($used as $f) : get_template_part('frontend/views/modules/_pop', null, ['f' => $f]); endforeach; ?>
 </section>
