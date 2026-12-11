@@ -29,11 +29,11 @@
     src: url('../assets/fonts/InstrumentSerif-Italic.woff') format('woff');
 }
 /* Nur für die Buchstaben «MG» im Logo-Schriftzug (SIL Open Font License).
-   Die Datei PlayfairDisplay-Regular.woff2 liegt in assets/fonts, solange sie fehlt, springt Georgia ein. */
+   Die Datei PlayfairDisplay-Regular.ttf liegt in assets/fonts, solange sie fehlt, springt Georgia ein. */
 @font-face {
     font-family: 'Playfair Display';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: local('Playfair Display'), url('../assets/fonts/PlayfairDisplay-Regular.woff2') format('woff2');
+    src: local('Playfair Display'), url('../assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
 }
