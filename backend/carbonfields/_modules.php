@@ -130,10 +130,7 @@ function get_skills_defaults (): array {
             ['titel' => 'Code', 'punkte' => ['Visual Studio Code', 'GitHub']],
             ['titel' => '3D & CAD', 'punkte' => ['Vectorworks', 'Revit', 'SketchUp', 'Blender']],
         ],
-        'qualis' => [
-            ['jahr' => '2022–2023', 'titel' => 'J&S Trainerin Unihockey'],
-            ['jahr' => '2020–2022', 'titel' => '14/18 Trainerin'],
-        ],
+        'qualis' => [],
     ];
 }
 
