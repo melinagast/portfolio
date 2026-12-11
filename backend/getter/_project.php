@@ -1,9 +1,9 @@
 <?php
 
 function get_project_by_id(int $id): array {
-    $image = function ($field) use ($id) {
+    $image = function ($field, $size = 'm') use ($id) {
         $image_id = carbon_get_post_meta($id, $field);
-        return $image_id ? get_media_by_id($image_id) : null;
+        return $image_id ? get_media_by_id($image_id, $size) : null;
     };
 
     return [
@@ -19,9 +19,9 @@ function get_project_by_id(int $id): array {
         'einleitung' => apply_filters('the_content', carbon_get_post_meta($id, 'einleitung')),
         'aufgaben' => carbon_get_post_meta($id, 'aufgaben') ?: [],
         'links' => carbon_get_post_meta($id, 'links') ?: [],
-        'ergebnis_bild' => $image('ergebnis_bild'),
+        'ergebnis_bild' => $image('ergebnis_bild', 'xl'),
         'ergebnis_karten' => carbon_get_post_meta($id, 'ergebnis_karten') ?: [],
-        'prozess_bild' => $image('prozess_bild'),
+        'prozess_bild' => $image('prozess_bild', 'xl'),
         'prozess_text' => carbon_get_post_meta($id, 'prozess_text'),
         'prozess_schritte' => carbon_get_post_meta($id, 'prozess_schritte') ?: [],
     ];

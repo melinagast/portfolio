@@ -20,3 +20,4 @@ Container::make('post_meta', 'Arbeitsfeld')
         Field::make('association', 'projekte', 'Verknüpfte Projekte')
             ->set_types([['type' => 'post', 'post_type' => 'project']]),
     ]);
+<
