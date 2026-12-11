@@ -182,10 +182,10 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 .top-img .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .top-img .slides::-webkit-scrollbar { display: none; }
 .top-img .slides img { flex: 0 0 100%; scroll-snap-align: center; object-fit: contain; }
-.top-img .s-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--espresso); background: rgba(251,244,241,.9); color: var(--espresso); font: 400 20px/1 var(--f-body); cursor: pointer; transition: background .2s, color .2s; }
+.top-img .s-btn { position: absolute; top: 50%; transform: translateY(-50%); min-width: 52px; height: 44px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--espresso); background: rgba(251,244,241,.88); color: var(--espresso); font: 400 20px/1 var(--f-body); letter-spacing: .08em; cursor: pointer; transition: background .2s, color .2s; }
 .top-img .s-btn:hover { background: var(--espresso); color: var(--cream); }
 .top-img .s-btn.prev { left: 12px; } .top-img .s-btn.next { right: 12px; }
-.top-img .s-count { position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(251,244,241,.9); font: 400 13px var(--f-body); }
+.top-img .s-count { position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: var(--r); border: 1px solid var(--espresso); background: rgba(251,244,241,.9); font: 400 13px var(--f-body); }
 .project-head { padding: 24px var(--pad) 0; }
 .project-head .head-text { display: flex; flex-direction: column; gap: 16px; }
 .project-head .tags { font: 400 13px/1.6 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
