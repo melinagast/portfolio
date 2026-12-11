@@ -415,7 +415,7 @@ html:not(.no-intro) body.home { --d: 3.9s; }
   .hero-text p { width: auto; max-width: 320px; margin-top: 8px; }
   .hero-image { width: 70%; height: auto; max-height: 440px; margin-top: 16px; }
 
-  [data-module="seitenkopf"].has-portrait, [data-module="about_teaser"].has-portrait, [data-module="fakten"].two, [data-module="kontaktformular"], .ergebnis-band, .project-intro, .project-top.has-img { grid-template-columns: 1fr; } .top-img { position: static; }
+  [data-module="seitenkopf"].has-portrait, [data-module="about_teaser"].has-portrait, [data-module="fakten"].two, [data-module="kontaktformular"], .ergebnis-band, .project-intro, .project-top.has-img { grid-template-columns: 1fr; } .top-img { position: relative; top: auto; }
   .project-grid, .project-grid.archive, .cards, .schritte, .pop-projects { grid-template-columns: 1fr; }
   .ergebnis-band .tiles { grid-template-columns: 1fr 1fr; }
   [data-module="fakten"] dl { grid-template-columns: 1fr; }
