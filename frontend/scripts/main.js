@@ -94,7 +94,7 @@ document.querySelectorAll('form[data-contact]').forEach((f) => {
 })()
 
 // Intro nur einmal pro Besuch zeigen
-try { if (document.querySelector('.intro')) sessionStorage.setItem('intro', '1') } catch (e) {}
+try { if (document.querySelector('.site-intro')) sessionStorage.setItem('intro', '1') } catch (e) {}
 
 // Hintergrund reagiert auf die Maus: Farbflecken folgen, der Farbton verschiebt sich leicht
 ;(() => {

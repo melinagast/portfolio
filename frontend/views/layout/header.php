@@ -5,7 +5,7 @@ $menu = get_menu_by_slug('main');
     <div class="bg-in"><i></i><i></i><i></i><i></i><i></i><i></i><i class="m1"></i><i class="m2"></i></div>
 </div>
 <?php if (is_front_page()) : ?>
-    <div class="intro" aria-hidden="true"><?php get_template_part('frontend/views/layout/_wordmark'); ?></div>
+    <div class="site-intro" aria-hidden="true"><?php get_template_part('frontend/views/layout/_wordmark'); ?></div>
 <?php endif; ?>
 <header data-layout="header">
     <a class="logo-link wmh" href="<?= esc_url(home_url('/')) ?>" aria-label="Melina Gast, zur Startseite"><?php get_template_part('frontend/views/layout/_wordmark'); ?></a>

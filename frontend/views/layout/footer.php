@@ -15,7 +15,7 @@ $mail = get_global_email();
             <a class="wmh" href="<?= esc_url(home_url('/')) ?>" aria-label="Melina Gast, zur Startseite"><?php get_template_part('frontend/views/layout/_wordmark'); ?></a>
             <span class="links">
                 <?php foreach ($socials as $item) : ?>
-                    <a class="social fl" target="_blank" rel="noopener" href="<?= esc_url($item['link']) ?>" aria-label="<?= esc_attr($item['title']) ?>">
+                    <a class="social" target="_blank" rel="noopener" href="<?= esc_url($item['link']) ?>" aria-label="<?= esc_attr($item['title']) ?>">
                         <?php if ($item['icon']) : ?><img src="<?= esc_url($item['icon']['src']) ?>" alt=""><?php else : ?><?= esc_html($item['title']) ?><?php endif; ?>
                     </a>
                 <?php endforeach; ?>
