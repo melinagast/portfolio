@@ -319,6 +319,7 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 [data-module="rechtstext"] .block { display: grid; grid-template-columns: minmax(160px, 380px) 1fr; gap: clamp(16px, 3.3vw, 48px); padding: 32px 0; border-top: 1px solid var(--espresso); }
 [data-module="rechtstext"] .block:last-child { border-bottom: 1px solid var(--espresso); }
 [data-module="rechtstext"] h2 { display: block; margin: 0; font-size: 17px; }
+[data-module="rechtstext"] h2::after { content: none; }
 [data-module="rechtstext"] .body { display: flex; flex-direction: column; gap: 14px; max-width: 760px; font-size: 18px; line-height: 1.7; }
 [data-module="rechtstext"] .body a { text-decoration: underline; text-underline-offset: 4px; }
 
