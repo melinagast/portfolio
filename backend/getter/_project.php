@@ -20,7 +20,7 @@ function get_project_by_id(int $id): array {
         'einleitung' => apply_filters('the_content', carbon_get_post_meta($id, 'einleitung')),
         'aufgaben' => carbon_get_post_meta($id, 'aufgaben') ?: [],
         'links' => carbon_get_post_meta($id, 'links') ?: [],
-        'pdf' => carbon_get_post_meta($id, 'pdf') ?: '',
+        'pdf' => carbon_get_post_meta($id, 'pdf_ausblenden') ? '' : (carbon_get_post_meta($id, 'pdf') ?: ''),
         'ergebnis_bild' => $image('ergebnis_bild', 'xl'),
         'ergebnis_karten' => carbon_get_post_meta($id, 'ergebnis_karten') ?: [],
         'galerie' => array_values(array_filter(array_map(fn($gid) => get_media_by_id($gid, 'xl'), carbon_get_post_meta($id, 'galerie') ?: []))),

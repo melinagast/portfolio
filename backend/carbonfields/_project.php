@@ -42,6 +42,7 @@ Container::make('post_meta', 'Projekt')
             ]),
 
         Field::make('file', 'pdf', 'Projekt als PDF (Button «PDF ansehen»)')->set_type(['application/pdf'])->set_value_type('url'),
+        Field::make('checkbox', 'pdf_ausblenden', 'PDF-Button ausblenden (wenn das ganze Dokument schon in der Galerie ist)'),
 
         Field::make('image', 'ergebnis_bild', 'Ergebnis-Bild (erstes Bild oben rechts)'),
         Field::make('media_gallery', 'galerie', 'Weitere Bilder (Galerie mit Pfeilen)')

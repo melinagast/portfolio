@@ -476,3 +476,9 @@ main:has(> [data-module="kontaktformular"]) .card-form { grid-column: 2; grid-ro
 .concept[open] summary::after { content: '\2013'; }
 .concept summary:focus-visible { outline: 2px solid var(--espresso); outline-offset: -4px; border-radius: var(--r); }
 .concept .top-img { position: relative; top: auto; margin: 0 12px 12px; background: transparent; }
+
+/* Buttons direkt unter dem Bild */
+.top-media { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.top-media .top-img { position: relative; top: auto; }
+.top-media .project-links { padding: 0; }
+@media (max-width: 900px) { .top-media { position: relative; top: auto; } }

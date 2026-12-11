@@ -1,9 +1,6 @@
 <?php
 $p = get_project_by_id(get_the_ID());
 $next = get_project_navigation(get_the_ID());
-// Ist das ganze PDF vorhanden, entfällt «Ergebnis und Prozess» (steht schon im PDF)
-$has_result = !$p['pdf'] && (bool) $p['ergebnis_karten'];
-$has_process = !$p['pdf'] && ($p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte']);
 $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['mitarbeit'] ?: '']);
 // YouTube-Links werden als Film eingebettet (lädt erst nach Klick), alle anderen bleiben Buttons
 $videos = []; $links = [];
@@ -14,6 +11,19 @@ foreach ((array) $p['links'] as $l) {
         $videos[] = ['id' => $mm[1], 'titel' => $l['titel'], 'still' => $still ? $still['src'] : '', 'konzept' => $konzept];
     }
     else { $links[] = $l; }
+}
+?>
+<?php
+$links_html = '';
+if ($links || $p['pdf']) {
+    ob_start(); ?>
+<div class="project-links">
+    <?php if ($p['pdf']) : ?><a class="pill-link" href="<?= esc_url($p['pdf']) ?>" target="_blank" rel="noopener">PDF ansehen ↗</a><?php endif; ?>
+    <?php foreach ($links as $l) : ?>
+        <a class="pill-link" href="<?= esc_url($l['url']) ?>" target="_blank" rel="noopener"><?= esc_html($l['titel']) ?> ↗</a>
+    <?php endforeach; ?>
+</div>
+<?php $links_html = ob_get_clean();
 }
 ?>
 <main data-page="project">
@@ -29,28 +39,24 @@ foreach ((array) $p['links'] as $l) {
             <?php if ($p['aufgaben']) : ?>
                 <div><h3>Meine Aufgaben</h3><ul class="aufgaben" aria-label="Aufgaben"><?php foreach ($p['aufgaben'] as $i) : ?><li><?= esc_html($i['aufgabe']) ?></li><?php endforeach; ?></ul></div>
             <?php endif; ?>
-            <?php if ($links || $p['pdf']) : ?>
-                <div class="project-links">
-                    <?php if ($p['pdf']) : ?><a class="pill-link" href="<?= esc_url($p['pdf']) ?>" target="_blank" rel="noopener">PDF ansehen ↗</a><?php endif; ?>
-                    <?php foreach ($links as $l) : ?>
-                        <a class="pill-link" href="<?= esc_url($l['url']) ?>" target="_blank" rel="noopener"><?= esc_html($l['titel']) ?> ↗</a>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+            <?php if (!$slides) echo $links_html; ?>
         </div>
         <?php if ($slides) : ?>
-            <figure class="top-img" data-slider>
-                <div class="slides">
-                    <?php foreach ($slides as $n => $sl) : ?>
-                        <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
-                    <?php endforeach; ?>
-                </div>
-                <?php if (count($slides) > 1) : ?>
-                    <button type="button" class="s-btn prev" aria-label="Vorheriges Bild">←</button>
-                    <button type="button" class="s-btn next" aria-label="Nächstes Bild">→</button>
-                    <span class="s-dots" aria-hidden="true"><?php foreach ($slides as $n => $sl) : ?><i class="<?= $n ? '' : 'on' ?>"></i><?php endforeach; ?></span>
-                <?php endif; ?>
-            </figure>
+            <div class="top-media">
+                <figure class="top-img" data-slider>
+                    <div class="slides">
+                        <?php foreach ($slides as $n => $sl) : ?>
+                            <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>"<?= $n ? ' loading="lazy"' : '' ?>>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php if (count($slides) > 1) : ?>
+                        <button type="button" class="s-btn prev" aria-label="Vorheriges Bild">←</button>
+                        <button type="button" class="s-btn next" aria-label="Nächstes Bild">→</button>
+                        <span class="s-dots" aria-hidden="true"><?php foreach ($slides as $n => $sl) : ?><i class="<?= $n ? '' : 'on' ?>"></i><?php endforeach; ?></span>
+                    <?php endif; ?>
+                </figure>
+                <?= $links_html ?>
+            </div>
         <?php endif; ?>
     </section>
 
@@ -85,38 +91,6 @@ foreach ((array) $p['links'] as $l) {
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
-    </section>
-    <?php endif; ?>
-
-    <?php if ($has_result || $has_process) : ?>
-    <section class="project-tabs" data-tabs>
-        <div class="tabs-head">
-            <h2><?= $has_result && $has_process ? 'Ergebnis und Prozess' : ($has_result ? 'Ergebnis' : 'Prozess') ?></h2>
-            <?php if ($has_result && $has_process) : ?>
-            <div class="toggle" role="group" aria-label="Ansicht wählen">
-                <button type="button" class="pill active" data-tab="ergebnis" aria-pressed="true">Ergebnis</button>
-                <button type="button" class="pill" data-tab="prozess" aria-pressed="false">Prozess</button>
-            </div>
-            <?php endif; ?>
-        </div>
-        <?php if ($has_result) : ?>
-        <div class="panel" data-panel="ergebnis">
-            <?php if ($p['ergebnis_karten']) : ?>
-            <div class="cards"><?php foreach ($p['ergebnis_karten'] as $c) : ?>
-                <article class="karte"><h3><?= esc_html($c['title']) ?></h3><p><?= esc_html($c['text']) ?></p></article>
-            <?php endforeach; ?></div>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
-        <?php if ($has_process) : ?>
-        <div class="panel process" data-panel="prozess" <?= $has_result ? 'hidden' : '' ?>>
-            <?php if ($p['prozess_bild']) : ?><img src="<?= esc_url($p['prozess_bild']['src']) ?>" alt="<?= esc_attr($p['prozess_bild']['alt']) ?>"><?php endif; ?>
-            <div class="steps">
-                <?php if ($p['prozess_text']) : ?><p><?= esc_html($p['prozess_text']) ?></p><?php endif; ?>
-                <?php if ($p['prozess_schritte']) : ?><ol class="schritte"><?php foreach ($p['prozess_schritte'] as $s) : ?><li><?= esc_html($s['schritt']) ?></li><?php endforeach; ?></ol><?php endif; ?>
-            </div>
-        </div>
-        <?php endif; ?>
     </section>
     <?php endif; ?>
 
