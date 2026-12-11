@@ -100,7 +100,6 @@ Nach den Regeln der FHGR lege ich offen, wo ich KI eingesetzt habe:
 - **SFTP-Port:** Ich musste ihn auf 21 umstellen, sonst ging der Upload nicht. Es hat eine Weile gedauert, bis ich das herausgefunden hatte.
 - **Slider:** Das Bild hat vertikal gescrollt. Die Punkte sassen teils im Bild und teils auf leerer Fläche. Jetzt sind sie überall unter dem Bild.
 - **Videos:** Die Reels waren oben und unten abgeschnitten und in schlechter Qualität (540×960). Ich habe sie aus den Originalen neu umgerechnet und die Darstellung in CSS angepasst.
-- **Go-live:** Basic-Auth und ein fehlerhaftes `robots.txt` mussten vor der Abgabe behoben werden.
 - […] Weitere
 
 ## 11. Ressourcen
