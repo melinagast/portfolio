@@ -109,7 +109,7 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 .hero-text p { position: absolute; left: var(--hx); bottom: calc(var(--u) * 4); width: min(520px, 36vw); max-width: 520px; font-size: 18px; line-height: 1.6; z-index: 5; animation: hfade .9s ease calc(var(--d) + 1.1s) both; }
 .hero-text .hero-meta { position: absolute; left: auto; width: auto; max-width: none; right: var(--hx); top: auto; bottom: calc(var(--u) * 4); z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 18px; line-height: 1.6; text-align: right; animation: hfade .9s ease calc(var(--d) + 1.1s) both; }
 .hero-text .hero-meta span:last-child { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
-.hero-image { position: absolute; left: calc(var(--u) * 49); bottom: 0; width: calc(var(--u) * 30); height: calc(var(--u) * 56); object-fit: contain; object-position: bottom; z-index: 3; background: none; border-radius: 0; max-height: none; animation: hup 1s cubic-bezier(.2, .7, .2, 1) calc(var(--d) - .4s) both; }
+.hero-image { position: absolute; left: calc(var(--u) * 58); bottom: 0; width: calc(var(--u) * 30); height: calc(var(--u) * 56); object-fit: contain; object-position: bottom; z-index: 3; background: none; border-radius: 0; max-height: none; animation: hup 1s cubic-bezier(.2, .7, .2, 1) calc(var(--d) - .4s) both; }
 @keyframes hmask { from { clip-path: inset(0 0 100% 0); translate: 0 60px; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
 @keyframes hup { from { opacity: 0; translate: 0 50px; } to { opacity: 1; translate: 0 0; } }
 
