@@ -37,6 +37,8 @@ Container::make('post_meta', 'Projekt')
             ->add_fields([
                 Field::make('text', 'titel', 'Beschriftung')->set_width(40),
                 Field::make('text', 'url', 'URL')->set_attribute('type', 'url')->set_width(60),
+                Field::make('image', 'standbild', 'Standbild (nur bei YouTube-Filmen, wird statt dem schwarzen Player gezeigt)'),
+                Field::make('media_gallery', 'konzept', 'Konzept zum Film (Seiten, aufklappbar unter dem Film)')->set_type(['image']),
             ]),
 
         Field::make('file', 'pdf', 'Projekt als PDF (Button «PDF ansehen»)')->set_type(['application/pdf'])->set_value_type('url'),

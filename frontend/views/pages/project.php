@@ -8,7 +8,11 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
 // YouTube-Links werden als Film eingebettet (lädt erst nach Klick), alle anderen bleiben Buttons
 $videos = []; $links = [];
 foreach ((array) $p['links'] as $l) {
-    if (preg_match('~(?:youtube\.com/watch\?(?:[^"\s]*&)?v=|youtu\.be/)([A-Za-z0-9_-]{11})~', $l['url'], $mm)) { $videos[] = ['id' => $mm[1], 'titel' => $l['titel']]; }
+    if (preg_match('~(?:youtube\.com/watch\?(?:[^"\s]*&)?v=|youtu\.be/)([A-Za-z0-9_-]{11})~', $l['url'], $mm)) {
+        $still = !empty($l['standbild']) ? get_media_by_id($l['standbild'], 'xl') : null;
+        $konzept = array_values(array_filter(array_map(fn($gid) => get_media_by_id($gid, 'xl'), (array) ($l['konzept'] ?? []))));
+        $videos[] = ['id' => $mm[1], 'titel' => $l['titel'], 'still' => $still ? $still['src'] : '', 'konzept' => $konzept];
+    }
     else { $links[] = $l; }
 }
 ?>
@@ -53,14 +57,33 @@ foreach ((array) $p['links'] as $l) {
     <?php if ($videos) : ?>
     <section class="project-videos" aria-label="Filme">
         <?php foreach ($videos as $v) : ?>
-            <figure class="video-embed" data-yt="<?= esc_attr($v['id']) ?>">
-                <button type="button" aria-label="<?= esc_attr($v['titel']) ?> abspielen">
-                    <span class="play" aria-hidden="true"></span>
-                    <span class="vtitle"><?= esc_html($v['titel']) ?></span>
-                    <span class="vhint">Film abspielen (lädt von YouTube)</span>
-                </button>
-                <figcaption><?= esc_html($v['titel']) ?></figcaption>
-            </figure>
+            <div class="video-item">
+                <figure class="video-embed" data-yt="<?= esc_attr($v['id']) ?>">
+                    <button type="button" aria-label="<?= esc_attr($v['titel']) ?> abspielen"<?= $v['still'] ? ' class="has-still" style="background-image:url(' . esc_url($v['still']) . ')"' : '' ?>>
+                        <span class="play" aria-hidden="true"></span>
+                        <?php if (!$v['still']) : ?><span class="vtitle"><?= esc_html($v['titel']) ?></span><?php endif; ?>
+                        <span class="vhint">Film abspielen (lädt von YouTube)</span>
+                    </button>
+                    <figcaption><?= esc_html($v['titel']) ?></figcaption>
+                </figure>
+                <?php if ($v['konzept']) : ?>
+                    <details class="concept">
+                        <summary>Konzept ansehen <span class="count"><?= count($v['konzept']) ?> Seiten</span></summary>
+                        <figure class="top-img" data-slider>
+                            <div class="slides">
+                                <?php foreach ($v['konzept'] as $n => $sl) : ?>
+                                    <img src="<?= esc_url($sl['src']) ?>" alt="<?= esc_attr($sl['alt']) ?>" loading="lazy">
+                                <?php endforeach; ?>
+                            </div>
+                            <?php if (count($v['konzept']) > 1) : ?>
+                                <button type="button" class="s-btn prev" aria-label="Vorherige Seite">←</button>
+                                <button type="button" class="s-btn next" aria-label="Nächste Seite">→</button>
+                                <span class="s-dots" aria-hidden="true"><?php foreach ($v['konzept'] as $n => $sl) : ?><i class="<?= $n ? '' : 'on' ?>"></i><?php endforeach; ?></span>
+                            <?php endif; ?>
+                        </figure>
+                    </details>
+                <?php endif; ?>
+            </div>
         <?php endforeach; ?>
     </section>
     <?php endif; ?>

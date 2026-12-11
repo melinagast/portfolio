@@ -458,3 +458,21 @@ main:has(> [data-module="kontaktformular"]) .card-form { grid-column: 2; grid-ro
 .video-embed .vtitle { font: 400 clamp(20px, 2.4vw, 28px)/1.2 var(--f-body); }
 .video-embed .vhint { font: 400 13px var(--f-body); color: var(--soft); }
 .video-embed figcaption { font: 400 14px var(--f-body); color: var(--soft); }
+
+/* Standbild im Film und aufklappbares Konzept */
+.video-embed > button.has-still { background-size: cover; background-position: center; justify-content: flex-end; color: #fff; }
+.video-embed > button.has-still::before { content: ''; position: absolute; inset: 0; border-radius: var(--r); background: linear-gradient(to top, rgba(62,39,35,.55), rgba(62,39,35,.05) 55%); }
+.video-embed > button.has-still { position: relative; overflow: hidden; }
+.video-embed > button.has-still > * { position: relative; }
+.video-embed > button.has-still .play { border-color: #fff; background: rgba(62,39,35,.35); }
+.video-embed > button.has-still .play::after { border-left-color: #fff; }
+.video-embed > button.has-still .vhint { color: #fff; }
+.video-item { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.concept { border: 1px solid rgba(62,39,35,.28); border-radius: var(--r); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.concept summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 20px; font: 400 16px var(--f-body); }
+.concept summary::-webkit-details-marker { display: none; }
+.concept summary .count { margin-left: auto; font-size: 13px; color: var(--soft); }
+.concept summary::after { content: '+'; font: 300 24px/1 var(--f-body); width: 24px; text-align: center; }
+.concept[open] summary::after { content: '\2013'; }
+.concept summary:focus-visible { outline: 2px solid var(--espresso); outline-offset: -4px; border-radius: var(--r); }
+.concept .top-img { position: relative; top: auto; margin: 0 12px 12px; background: transparent; }
