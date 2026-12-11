@@ -180,7 +180,7 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 .top-img { position: sticky; top: 24px; border-radius: var(--r); overflow: hidden; background: transparent; }
 .top-img img { display: block; width: 100%; height: auto; }
 .top-img { position: sticky; }
-.top-img .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.top-img .slides { display: flex; overflow-x: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .top-img .slides::-webkit-scrollbar { display: none; }
 .top-img .slides img { flex: 0 0 100%; scroll-snap-align: center; object-fit: contain; aspect-ratio: 4 / 3; max-height: 72vh; background: transparent; }
 .top-img .s-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: var(--r); border: 1px solid rgba(62,39,35,.35); background: rgba(251,244,241,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--espresso); font: 300 18px/1 var(--f-body); cursor: pointer; opacity: 0; transition: opacity .3s, background .25s, color .25s, border-color .25s; }
@@ -494,3 +494,5 @@ main:has(> [data-module="kontaktformular"]) .card-form { grid-column: 2; grid-ro
 .vslide .vplay { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(62,39,35,.4); pointer-events: none; transition: opacity .25s; }
 .vslide .vplay::after { content: ''; position: absolute; left: 25px; top: 19px; border-left: 17px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
 .vslide.playing .vplay { opacity: 0; }
+
+.top-img.hochformat .slides img, .top-img.hochformat .slides .vslide { aspect-ratio: 4 / 5; max-height: 76vh; }

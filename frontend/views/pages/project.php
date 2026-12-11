@@ -43,7 +43,8 @@ if ($links || $p['pdf']) {
         </div>
         <?php if ($slides) : ?>
             <div class="top-media">
-                <figure class="top-img" data-slider>
+                <?php $hochformat = (bool) array_filter($slides, function ($s) { return !empty($s['video']); }); ?>
+                <figure class="top-img<?= $hochformat ? ' hochformat' : '' ?>" data-slider>
                     <div class="slides">
                         <?php foreach ($slides as $n => $sl) : ?>
                             <?php if (!empty($sl['video'])) : ?>
