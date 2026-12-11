@@ -157,3 +157,18 @@ document.querySelectorAll('[data-slider]').forEach(function (box) {
   track.addEventListener('scroll', update);
   update();
 });
+
+// YouTube erst nach Klick laden (datensparsam, youtube-nocookie)
+document.querySelectorAll('.video-embed[data-yt]').forEach(function (fig) {
+  var btn = fig.querySelector('button');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + fig.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : 'Film';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+    f.focus();
+  });
+});

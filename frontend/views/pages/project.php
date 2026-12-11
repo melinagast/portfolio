@@ -5,6 +5,12 @@ $next = get_project_navigation(get_the_ID());
 $has_result = !$p['pdf'] && (bool) $p['ergebnis_karten'];
 $has_process = !$p['pdf'] && ($p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte']);
 $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['mitarbeit'] ?: '']);
+// YouTube-Links werden als Film eingebettet (lädt erst nach Klick), alle anderen bleiben Buttons
+$videos = []; $links = [];
+foreach ((array) $p['links'] as $l) {
+    if (preg_match('~(?:youtube\.com/watch\?(?:[^"\s]*&)?v=|youtu\.be/)([A-Za-z0-9_-]{11})~', $l['url'], $mm)) { $videos[] = ['id' => $mm[1], 'titel' => $l['titel']]; }
+    else { $links[] = $l; }
+}
 ?>
 <main data-page="project">
     <?php $slides = array_values(array_filter(array_merge([$p['ergebnis_bild']], $p['galerie']))); ?>
@@ -19,10 +25,10 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
             <?php if ($p['aufgaben']) : ?>
                 <div><h3>Meine Aufgaben</h3><ul class="aufgaben" aria-label="Aufgaben"><?php foreach ($p['aufgaben'] as $i) : ?><li><?= esc_html($i['aufgabe']) ?></li><?php endforeach; ?></ul></div>
             <?php endif; ?>
-            <?php if ($p['links'] || $p['pdf']) : ?>
+            <?php if ($links || $p['pdf']) : ?>
                 <div class="project-links">
                     <?php if ($p['pdf']) : ?><a class="pill-link" href="<?= esc_url($p['pdf']) ?>" target="_blank" rel="noopener">PDF ansehen ↗</a><?php endif; ?>
-                    <?php foreach ($p['links'] as $l) : ?>
+                    <?php foreach ($links as $l) : ?>
                         <a class="pill-link" href="<?= esc_url($l['url']) ?>" target="_blank" rel="noopener"><?= esc_html($l['titel']) ?> ↗</a>
                     <?php endforeach; ?>
                 </div>
@@ -43,6 +49,21 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
             </figure>
         <?php endif; ?>
     </section>
+
+    <?php if ($videos) : ?>
+    <section class="project-videos" aria-label="Filme">
+        <?php foreach ($videos as $v) : ?>
+            <figure class="video-embed" data-yt="<?= esc_attr($v['id']) ?>">
+                <button type="button" aria-label="<?= esc_attr($v['titel']) ?> abspielen">
+                    <span class="play" aria-hidden="true"></span>
+                    <span class="vtitle"><?= esc_html($v['titel']) ?></span>
+                    <span class="vhint">Film abspielen (lädt von YouTube)</span>
+                </button>
+                <figcaption><?= esc_html($v['titel']) ?></figcaption>
+            </figure>
+        <?php endforeach; ?>
+    </section>
+    <?php endif; ?>
 
     <?php if ($has_result || $has_process) : ?>
     <section class="project-tabs" data-tabs>
