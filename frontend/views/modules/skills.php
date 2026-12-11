@@ -4,9 +4,11 @@
         <h2><?= esc_html($d['title']) ?></h2>
     </div>
 
+    <div class="intro-grid">
     <?php foreach (preg_split('/\R{2,}/', trim($d['intro'])) as $para) : ?>
         <p class="skills-intro"><?= nl2br(esc_html($para)) ?></p>
     <?php endforeach; ?>
+    </div>
 
     <div class="skill-cards">
         <?php foreach ($d['gruppen'] as $g) : ?>
