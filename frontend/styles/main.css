@@ -186,6 +186,7 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 .top-img .s-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: var(--r); border: 1px solid rgba(62,39,35,.35); background: rgba(251,244,241,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--espresso); font: 300 18px/1 var(--f-body); cursor: pointer; opacity: 0; transition: opacity .3s, background .25s, color .25s, border-color .25s; }
 .top-img:hover .s-btn, .top-img .s-btn:focus-visible { opacity: 1; }
 @media (hover: none) { .top-img .s-btn { opacity: 1; } }
+.top-img .s-btn:disabled { opacity: 0 !important; pointer-events: none; }
 .top-img .s-btn:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
 .top-img .s-btn.prev { left: 12px; } .top-img .s-btn.next { right: 12px; }
 .top-img .s-dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(251,244,241,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -255,7 +256,10 @@ html:not(.no-intro) body.home { --d: 3.9s; }
 .chips li { border: 1px solid var(--espresso); border-radius: var(--r); padding: 4px 14px; font-size: 14px; }
 .points { flex-direction: column; gap: 4px; }
 .points li::before { content: '– '; }
-.related a { margin-right: 12px; }
+.related { margin-top: 28px; }
+.related a { margin-right: 0; }
+.detail h4 { font: 400 13px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+.detail .pop-projects { max-width: 900px; }
 
 /* Zeitleiste (Über mich) */
 [data-module="zeitleiste"] { background: var(--espresso); color: var(--cream); padding-block: clamp(48px, 6vw, 80px) clamp(48px, 6vw, 88px); }

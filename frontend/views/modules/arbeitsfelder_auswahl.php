@@ -13,7 +13,17 @@
                 <ul class="points"><?php foreach ($f['aufgaben'] as $a) : ?><li><?= esc_html($a['aufgabe']) ?></li><?php endforeach; ?></ul>
             <?php endif; ?>
             <?php if ($f['projekte']) : ?>
-                <p class="related">Projekte: <?php foreach ($f['projekte'] as $p) : ?><a href="<?= esc_url($p['link']) ?>"><?= esc_html($p['title']) ?></a> <?php endforeach; ?></p>
+                <div class="related">
+                    <h4>Projekte dazu</h4>
+                    <div class="pop-projects">
+                        <?php foreach ($f['projekte'] as $p) : ?>
+                            <a href="<?= esc_url($p['link']) ?>">
+                                <span class="thumb"><?php if (!empty($p['img'])) : ?><img src="<?= esc_url($p['img']['src']) ?>" alt="" loading="lazy"><?php endif; ?></span>
+                                <?= esc_html($p['title']) ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
             <?php endif; ?>
         </article>
     <?php endforeach; ?>
