@@ -17,15 +17,6 @@ document.querySelectorAll('[data-filter]').forEach((bar) => {
   })
 })
 
-// Ergebnis/Prozess-Umschalter
-document.querySelectorAll('[data-tabs]').forEach((box) => {
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tab]'); if (!b) return
-    box.querySelectorAll('[data-tab]').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b) })
-    box.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.tab })
-  })
-})
-
 // Arbeitsfelder: Band stoppt, Tippen öffnet Detail
 const sec = document.querySelector('[data-module="arbeitsfelder_auswahl"]')
 if (sec) {

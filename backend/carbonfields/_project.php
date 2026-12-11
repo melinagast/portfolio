@@ -47,22 +47,4 @@ Container::make('post_meta', 'Projekt')
         Field::make('image', 'ergebnis_bild', 'Ergebnis-Bild (erstes Bild oben rechts)'),
         Field::make('media_gallery', 'galerie', 'Weitere Bilder und Videos (Galerie mit Pfeilen)')
             ->set_type(['image', 'video']),
-        Field::make('complex', 'ergebnis_karten', 'Ergebnis-Karten')
-            ->set_layout('grid')
-            ->set_collapsed(true)
-            ->set_header_template('<% if ( title ) { %> <%- title %><% } %>')
-            ->add_fields([
-                Field::make('text', 'title', 'Titel'),
-                Field::make('textarea', 'text', 'Text'),
-            ]),
-
-        Field::make('image', 'prozess_bild', 'Prozess-Bild'),
-        Field::make('textarea', 'prozess_text', 'Prozess-Einleitung'),
-        Field::make('complex', 'prozess_schritte', 'Prozess-Schritte')
-            ->set_layout('grid')
-            ->set_collapsed(true)
-            ->set_header_template('<% if ( schritt ) { %> <%- schritt %><% } %>')
-            ->add_fields([
-                Field::make('text', 'schritt', 'Schritt'),
-            ]),
     ]);

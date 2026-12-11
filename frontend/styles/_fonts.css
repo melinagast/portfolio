@@ -14,20 +14,6 @@
     font-display: swap;
     src: url('../assets/fonts/HankenGrotesk-Variable.woff') format('woff');
 }
-@font-face {
-    font-family: 'Mrs Saint Delafield';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('../assets/fonts/MrsSaintDelafield-Regular.woff') format('woff');
-}
-@font-face {
-    font-family: 'Instrument Serif';
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url('../assets/fonts/InstrumentSerif-Italic.woff') format('woff');
-}
 /* Nur für die Buchstaben «MG» im Logo-Schriftzug (SIL Open Font License).
    Die Datei PlayfairDisplay-Regular.ttf liegt in assets/fonts, solange sie fehlt, springt Georgia ein. */
 @font-face {
