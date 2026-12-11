@@ -145,12 +145,10 @@ document.querySelectorAll('[data-slider]').forEach(function (box) {
   var prev = box.querySelector('.prev'), next = box.querySelector('.next');
   var dots = box.querySelectorAll('.s-dots i');
   function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
-  function go(d) { var i = Math.max(0, Math.min(n - 1, idx() + d)); track.scrollTo({ left: i * track.clientWidth }); }
+  function go(d) { var i = (idx() + d + n) % n; track.scrollTo({ left: i * track.clientWidth }); }
   function update() {
     var k = idx();
     dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
-    if (prev) prev.disabled = k <= 0;
-    if (next) next.disabled = k >= n - 1;
   }
   if (prev) prev.addEventListener('click', function () { go(-1); });
   if (next) next.addEventListener('click', function () { go(1); });
