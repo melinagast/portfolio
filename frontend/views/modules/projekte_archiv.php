@@ -19,7 +19,7 @@ $count = count($d['projects']);
             <button type="button" class="pill" data-term="<?= esc_attr($t['slug']) ?>" aria-pressed="false"><?= esc_html($t['name']) ?></button>
         <?php endforeach; ?>
     </div>
-    <div class="project-grid">
+    <div class="project-grid archive">
         <?php foreach ($d['projects'] as $p) : get_template_part('frontend/views/modules/_card', null, ['p' => $p, 'detail' => true]); endforeach; ?>
     </div>
 </section>

@@ -78,7 +78,7 @@ document.querySelectorAll('form[data-contact]').forEach((f) => {
 })
 
 // Mobiles Menü (Burger)
-(() => {
+;(() => {
   const header = document.querySelector('[data-layout="header"]')
   const btn = header && header.querySelector('.nav-toggle')
   if (!btn) return
@@ -91,4 +91,49 @@ document.querySelectorAll('form[data-contact]').forEach((f) => {
   header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => set(false)))
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false) })
   document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false) })
+})()
+
+// Intro nur einmal pro Besuch zeigen
+try { if (document.querySelector('.intro')) sessionStorage.setItem('intro', '1') } catch (e) {}
+
+// Hintergrund reagiert auf die Maus: Farbflecken folgen, der Farbton verschiebt sich leicht
+;(() => {
+  const bg = document.querySelector('.bg')
+  if (!bg || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let frame = 0, x = 0, y = 0
+  window.addEventListener('mousemove', (e) => {
+    x = e.clientX; y = e.clientY
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      bg.style.setProperty('--mx', x + 'px')
+      bg.style.setProperty('--my', y + 'px')
+      bg.style.setProperty('--hue', Math.round((x / window.innerWidth - 0.5) * 70) + 'deg')
+    })
+  }, { passive: true })
+})()
+
+// Pop-up bei den Arbeitsfeldern («Über mich»)
+;(() => {
+  let opener = null
+  const close = () => {
+    document.querySelectorAll('.pop:not([hidden])').forEach((p) => (p.hidden = true))
+    document.body.style.overflow = ''
+    if (opener) opener.focus()
+    opener = null
+  }
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-pop]')
+    if (open) {
+      const pop = document.getElementById('pop-' + open.dataset.pop)
+      if (!pop) return
+      opener = open
+      pop.hidden = false
+      document.body.style.overflow = 'hidden'
+      pop.querySelector('[data-pop-close]').focus()
+      return
+    }
+    if (e.target.closest('[data-pop-close]') || e.target.classList.contains('pop')) close()
+  })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close() })
 })()

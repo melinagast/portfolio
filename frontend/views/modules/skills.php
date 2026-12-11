@@ -2,7 +2,6 @@
 <section data-module="skills">
     <div class="title-wrap">
         <h2><?= esc_html($d['title']) ?></h2>
-        <?php if (!empty($d['script'])) : ?><span class="script"><?= esc_html($d['script']) ?></span><?php endif; ?>
     </div>
 
     <?php foreach (preg_split('/\R{2,}/', trim($d['intro'])) as $para) : ?>

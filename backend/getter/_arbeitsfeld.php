@@ -16,7 +16,8 @@ function get_theme_arbeitsfeld_icon(string $title): ?array {
 function get_arbeitsfeld_by_id(int $id): array {
     $icon = carbon_get_post_meta($id, 'icon');
     $projekte = array_map(function ($p) {
-        return ['title' => get_the_title($p['id']), 'link' => get_permalink($p['id'])];
+        $img = carbon_get_post_meta($p['id'], 'vorschaubild');
+        return ['title' => get_the_title($p['id']), 'link' => get_permalink($p['id']), 'img' => $img ? get_media_by_id($img, 's') : null];
     }, carbon_get_post_meta($id, 'projekte') ?: []);
     return [
         'id' => $id,

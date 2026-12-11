@@ -2,6 +2,7 @@
 <html lang="<?php bloginfo('language') ?>">
 <head>
     <meta charset="<?php bloginfo('charset') ?>">
+    <script>try{if(sessionStorage.getItem('intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="preload" href="<?= get_template_directory_uri() ?>/frontend/assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="<?= get_template_directory_uri() ?>/frontend/assets/fonts/HankenGrotesk-Variable.woff" as="font" type="font/woff" crossorigin>
@@ -12,4 +13,4 @@
     <title><?= is_front_page() ? 'Melina Gast – Portfolio' : wp_get_document_title() ?></title>
     <?php wp_head(); ?>
 </head>
-<body>
+<body <?php body_class(); ?>>

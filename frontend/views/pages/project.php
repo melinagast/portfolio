@@ -3,19 +3,13 @@ $p = get_project_by_id(get_the_ID());
 $next = get_project_navigation(get_the_ID());
 $has_result = $p['ergebnis_bild'] || $p['ergebnis_karten'];
 $has_process = $p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte'];
-$longest = max(array_map('mb_strlen', preg_split('/\s+/', trim($p['title']))) ?: [5]);
-$tn = min(11.8, round(105 / max($longest, 1), 2));
 $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['mitarbeit'] ?: '']);
 ?>
 <main data-page="project">
     <section class="project-head">
-        <span class="bignum" aria-hidden="true"><?= esc_html($p['nummer']) ?></span>
         <div class="head-text">
-            <div class="title-wrap" style="--tn: <?= esc_attr($tn) ?>">
-                <h1 class="title"><?= esc_html($p['title']) ?></h1>
-                <?php if ($p['schriftzug']) : ?><span class="script"><?= esc_html($p['schriftzug']) ?></span><?php endif; ?>
-            </div>
-            <p class="tags"><?= esc_html(implode(' · ', $sub)) ?></p>
+            <p class="tags"><?= implode('<br>', array_map('esc_html', $sub)) ?></p>
+            <h1 class="title"><?= esc_html($p['title']) ?></h1>
             <?php if ($p['rolle']) : ?><p class="rolle">Rolle: <?= esc_html($p['rolle']) ?></p><?php endif; ?>
         </div>
     </section>
@@ -23,7 +17,7 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
     <section class="project-intro">
         <div class="einleitung"><?= $p['einleitung'] ?></div>
         <?php if ($p['aufgaben']) : ?>
-            <ol class="aufgaben" aria-label="Aufgaben"><?php foreach ($p['aufgaben'] as $i) : ?><li><?= esc_html($i['aufgabe']) ?></li><?php endforeach; ?></ol>
+            <div><h3>Meine Aufgaben</h3><ul class="aufgaben" aria-label="Aufgaben"><?php foreach ($p['aufgaben'] as $i) : ?><li><?= esc_html($i['aufgabe']) ?></li><?php endforeach; ?></ul></div>
         <?php endif; ?>
     </section>
 
@@ -69,6 +63,6 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
     <?php endif; ?>
 
     <?php if ($next) : ?>
-        <a class="next-project" href="<?= esc_url($next['link']) ?>"><small>Nächstes Projekt</small><span><?= esc_html(trim($next['nummer'] . ' ' . $next['title'])) ?> →</span></a>
+        <a class="next-project" href="<?= esc_url($next['link']) ?>"><small>Nächstes Projekt</small><span><?= esc_html($next['title']) ?> →</span></a>
     <?php endif; ?>
 </main>

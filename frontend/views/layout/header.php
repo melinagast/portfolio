@@ -1,11 +1,14 @@
 <?php
 $menu = get_menu_by_slug('main');
-$logo = get_global_logo();
 ?>
+<div class="bg" aria-hidden="true">
+    <div class="bg-in"><i></i><i></i><i></i><i></i><i></i><i></i><i class="m1"></i><i class="m2"></i></div>
+</div>
+<?php if (is_front_page()) : ?>
+    <div class="intro" aria-hidden="true"><?php get_template_part('frontend/views/layout/_wordmark'); ?></div>
+<?php endif; ?>
 <header data-layout="header">
-    <a class="logo-link" href="<?= esc_url(home_url('/')) ?>" aria-label="Zur Startseite">
-        <?php if ($logo['src']) : ?><img class="logo" src="<?= esc_url($logo['src']) ?>" alt="<?= esc_attr($logo['alt']) ?>"><?php else : ?><span class="logo-text">MG</span><?php endif; ?>
-    </a>
+    <a class="logo-link wmh" href="<?= esc_url(home_url('/')) ?>" aria-label="Melina Gast, zur Startseite"><?php get_template_part('frontend/views/layout/_wordmark'); ?></a>
     <button type="button" class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span></span><span></span></button>
     <nav class="nav-container" id="hauptmenue" aria-label="Hauptnavigation">
         <ul class="nav">

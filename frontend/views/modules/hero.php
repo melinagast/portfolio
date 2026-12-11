@@ -2,7 +2,6 @@
 <section data-module="hero">
     <div class="hero-text">
         <h1 class="hero-title"><?= esc_html($d['title']) ?></h1>
-        <span class="script hero-script"><?= esc_html($d['script']) ?></span>
         <?php if ($d['text']) : ?><p><?= esc_html($d['text']) ?></p><?php endif; ?>
     </div>
     <?php if (!empty($d['image'])) : ?>

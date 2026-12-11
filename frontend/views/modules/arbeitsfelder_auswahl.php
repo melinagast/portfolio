@@ -4,7 +4,6 @@
     <?php foreach ($d['felder'] as $f) : ?>
         <article class="detail" id="field-<?= (int) $f['id'] ?>" hidden>
             <button type="button" class="close" data-close>Schliessen ×</button>
-            <span class="script"><?= esc_html($f['schriftzug']) ?></span>
             <h2><?= esc_html($f['title']) ?></h2>
             <p><?= nl2br(esc_html($f['beschreibung'])) ?></p>
             <?php if ($f['schwerpunkte']) : ?>
