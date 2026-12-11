@@ -11,6 +11,7 @@ Container::make('post_meta', 'Projekt')
             ->set_help_text('z. B. 03, steht neben dem Titel und ist nicht Teil davon.'),
         Field::make('text', 'schriftzug', 'Schriftzug')
             ->set_width(75),
+        Field::make('text', 'kartentext', 'Text auf der Karte (ein kurzer Satz)'),
         Field::make('textarea', 'kurzbeschreibung', 'Kurzbeschreibung')
             ->set_required(),
         Field::make('text', 'rolle', 'Rolle')

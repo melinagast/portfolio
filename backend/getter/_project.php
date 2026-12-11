@@ -12,6 +12,7 @@ function get_project_by_id(int $id): array {
         'link' => get_permalink($id),
         'nummer' => carbon_get_post_meta($id, 'nummer'),
         'schriftzug' => carbon_get_post_meta($id, 'schriftzug'),
+        'kartentext' => carbon_get_post_meta($id, 'kartentext'),
         'kurzbeschreibung' => carbon_get_post_meta($id, 'kurzbeschreibung'),
         'rolle' => carbon_get_post_meta($id, 'rolle'),
         'mitarbeit' => carbon_get_post_meta($id, 'mitarbeit'),

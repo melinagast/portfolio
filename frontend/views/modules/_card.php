@@ -2,7 +2,7 @@
 // Projekt-Karte: $args['p'], $args['detail'] (Link-Text anzeigen)
 $p = $args['p'];
 $detail = !empty($args['detail']);
-$meta = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['rolle'] ?? '']);
+$meta = !empty($p['kartentext']) ? [$p['kartentext']] : array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['rolle'] ?? '']);
 ?>
 <a class="project-card" href="<?= esc_url($p['link']) ?>" data-terms="<?= esc_attr(implode(' ', array_column($p['disziplinen'], 'slug'))) ?>">
     <span class="thumb">
