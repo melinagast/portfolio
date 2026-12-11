@@ -12,7 +12,7 @@ Ich habe ein eigenes WordPress-Theme für mein Portfolio gebaut. Es basiert auf 
 
 ## Projektidee
 
-Ich wollte eine Seite, auf der ich meine Arbeiten aus dem Studium und der Praxis zeige. Dabei sollte ich Inhalte selbst im Backend pflegen können. […] Eigene Idee und Fragestellung in einem Satz ergänzen.
+Ich wollte eine Seite, auf der ich meine Arbeiten aus dem Studium und der Praxis zeige. Dabei sollte ich Inhalte selbst im Backend pflegen können.
 
 ## Screenshots
 
@@ -62,7 +62,7 @@ Zugangsdaten und die Datei `.vscode/sftp.json` gehören nicht ins Repository.
 - Ich weiss jetzt, wie ein WordPress-Theme aufgebaut ist und wie ich mit Carbon Fields eigene Felder für Inhalte baue. So kann ich Projekte im Backend pflegen, ohne den Code anzufassen.
 - Beim Slider habe ich gelernt, dass `overflow-x: hidden` den vertikalen Überlauf nicht sperrt. Erst `overflow: hidden` hat das Scrollen im Bild verhindert.
 - Videos für das Web muss ich vorher umrechnen. Mit Hochformat 720×1280 und rund 3 MB pro Reel sind sie scharf und laden trotzdem schnell.
-- Alt-Texte brauchen Zeit, sind aber wichtig für Barrierefreiheit und SEO. Ich habe sie für alle Bilder geschrieben.
+- Alt-Texte brauchen Zeit, sind aber wichtig für Barrierefreiheit und SEO. Ich habe sie für alle Bilder mit Inhalt geschrieben.
 - Vor dem Go-live gibt es viel zu prüfen: Sicherheit, Backup, Sitemap, Rechtliches und der Suchmaschinen-Schalter, den ich zuletzt ausschalte.
 - KI hilft mir beim Coden und beim Überblick. Entscheiden, prüfen und testen muss ich selbst.
 
@@ -71,7 +71,6 @@ Zugangsdaten und die Datei `.vscode/sftp.json` gehören nicht ins Repository.
 - In der `sftp.json` musste ich den Port auf 21 umstellen, sonst ging der Upload nicht. Es hat eine Weile gedauert, bis ich das herausgefunden hatte.
 - Der Slider hat im Bild vertikal gescrollt, und die Videos waren oben und unten abgeschnitten. Ausserdem war die Qualität der Reels schlecht. Ich habe CSS und Videoformat angepasst, bis es stimmte.
 - Die Punkte des Sliders sassen teils im Bild und teils auf leerer Fläche. Ich habe sie überall unter das Bild gesetzt.
-- Eine geschützte Seite (Basic-Auth) und ein fehlerhaftes `robots.txt` mussten vor der Abgabe behoben werden.
 - Unbenutzte Felder, Schriften und CSS-Regeln aus früheren Versionen habe ich am Ende aufgeräumt.
 
 ## Ressourcen
@@ -82,4 +81,3 @@ Zugangsdaten und die Datei `.vscode/sftp.json` gehören nicht ins Repository.
 - Schriften: Anton, Hanken Grotesk, Playfair Display (alle OFL)
 - Pinterest (Moodboard), Adobe Illustrator (Logo, Icons)
 - Claude Design und Claude (Entwürfe, Code, Texte), Details in der Projektdokumentation
-- […]
