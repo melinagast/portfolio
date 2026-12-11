@@ -18,8 +18,9 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
             <?php if ($p['aufgaben']) : ?>
                 <div><h3>Meine Aufgaben</h3><ul class="aufgaben" aria-label="Aufgaben"><?php foreach ($p['aufgaben'] as $i) : ?><li><?= esc_html($i['aufgabe']) ?></li><?php endforeach; ?></ul></div>
             <?php endif; ?>
-            <?php if ($p['links']) : ?>
+            <?php if ($p['links'] || $p['pdf']) : ?>
                 <div class="project-links">
+                    <?php if ($p['pdf']) : ?><a class="pill-link" href="<?= esc_url($p['pdf']) ?>" target="_blank" rel="noopener">PDF ansehen ↗</a><?php endif; ?>
                     <?php foreach ($p['links'] as $l) : ?>
                         <a class="pill-link" href="<?= esc_url($l['url']) ?>" target="_blank" rel="noopener"><?= esc_html($l['titel']) ?> ↗</a>
                     <?php endforeach; ?>
@@ -36,7 +37,7 @@ $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p[
                 <?php if (count($slides) > 1) : ?>
                     <button type="button" class="s-btn prev" aria-label="Vorheriges Bild">←</button>
                     <button type="button" class="s-btn next" aria-label="Nächstes Bild">→</button>
-                    <span class="s-count" aria-live="polite">1 / <?= count($slides) ?></span>
+                    <span class="s-dots" aria-hidden="true"><?php foreach ($slides as $n => $sl) : ?><i class="<?= $n ? '' : 'on' ?>"></i><?php endforeach; ?></span>
                 <?php endif; ?>
             </figure>
         <?php endif; ?>
