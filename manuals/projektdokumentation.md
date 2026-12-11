@@ -26,28 +26,18 @@ Ziel: Eine Seite, auf der ich meine Projekte zeige und deren Inhalte ich selbst 
 
 ## 3. Vorgehen
 
-### WordPress kennenlernen
-Ich habe die WordPress-Videos aus dem Unterricht angeschaut und Schritt für Schritt mitgemacht. Danach habe ich damit die Seiten aufgesetzt und die Inhalte erfasst.
+**WordPress kennenlernen.** Ich habe mit WordPress noch nie gearbeitet. Deshalb habe ich die WordPress-Videos aus dem Unterricht angeschaut und Schritt für Schritt mitgemacht. Danach habe ich damit die Seiten aufgesetzt und die Inhalte erfasst.
 
-### Design
-- Ich habe auf Pinterest nach einer Stimmung gesucht, die ich im Kopf hatte. Dazu kam mein bestehendes Portfolio-PDF als Orientierung.
-- Mit dieser Grundlage habe ich in Claude Design erste Entwürfe erstellt und die Ergebnisse mit Prompts weiter angepasst. Von rund 6 Versionen habe ich eine ausgewählt.
-- Mein Logo habe ich selbst in Illustrator gezeichnet. Die Icons von Instagram und LinkedIn habe ich dort an meine Farben angepasst.
-- Farben und Schriften: Ich wollte, dass die Seite zu mir passt und mich vertritt. Ich mag Rosa und Braun und die gewählten Schriften (Anton, Hanken Grotesk, Playfair Display für das Logo). Mir ist wichtig, dass mir die Seite selbst gefällt.
+**Design.** Ich habe auf Pinterest nach einer Stimmung gesucht, die ich im Kopf hatte. Dazu kam mein bestehendes Portfolio-PDF als Orientierung. Mit dieser Grundlage habe ich in Claude Design erste Entwürfe erstellt und sie mit Prompts weiter angepasst. Von rund 6 Versionen habe ich eine ausgewählt. Die Seite sollte zu mir passen und mich vertreten. Ich mag Rosa und Braun und die gewählten Schriften (Anton, Hanken Grotesk, Playfair Display für das Logo). Mir ist wichtig, dass mir die Seite selbst gefällt. Das Logo habe ich selbst in Illustrator gezeichnet. Die Icons von Instagram und LinkedIn habe ich dort an meine Farben angepasst.
 
-### Überarbeitung nach dem Coaching
-Im Coaching bekam ich dieses Feedback:
+**Überarbeitung nach dem Coaching.** Im Coaching bekam ich dieses Feedback:
 - Schriften und Farben waren zu prägnant.
 - Man muss viel scrollen.
 - Die Seite war noch nicht spannend genug.
 
 Die Dozenten haben mir übersichtlichere Seiten empfohlen, mehr Fokus auf den Inhalt statt langes Scrollen und klare, fette Titel. Ich habe das Design danach in rund 5 weiteren Versionen überarbeitet, bis ich beim heutigen Stand war. Weil die Inhalte schon vorhanden waren, musste ich vor allem das Design anpassen.
 
-### Umsetzung
-- Ich habe das Starter-Theme als Basis genommen und zu meinem Theme `portfolio` ausgebaut.
-- Hochgeladen habe ich die Dateien mit der VS-Code-Erweiterung SFTP. Dort musste ich den Port auf 21 umstellen, sonst ging die Verbindung nicht.
-- Statt einzelner Bilder habe ich bei Projekten ganze Dokumente (Seiten zum Durchklicken) in den Slider geladen.
-- Ich habe noch ein zusätzliches Projekt hinzugefügt.
+**Umsetzung.** Ich habe das Starter-Theme als Basis genommen und zu meinem Theme `portfolio` ausgebaut. Hochgeladen habe ich die Dateien mit der VS-Code-Erweiterung SFTP. Dort musste ich den Port auf 21 umstellen, sonst ging die Verbindung nicht. Statt einzelner Bilder habe ich bei Projekten ganze Dokumente (Seiten zum Durchklicken) in den Slider geladen. Ausserdem habe ich ein zusätzliches Projekt hinzugefügt.
 
 ## 4. Aufbau der Seite
 
@@ -80,7 +70,7 @@ Beim Programmieren habe ich Unterstützung von Claude gehabt (siehe Abschnitt 8)
 
 ## 6. Inhalte und Datenschutz
 
-- Impressum und Datenschutzerklärung sind vorhanden. Es gibt keinen Cookie-Banner, weil ich keine Tracking-Dienste einsetze.
+- Impressum und Datenschutzerklärung sind vorhanden. Es gibt keinen Cookie-Banner, weil ich keine Tracking-Dienste, keine eingebetteten Videos und keine externen Schriften einsetze.
 - Vertrauliche Unterlagen von Auftraggeber:innen habe ich nicht veröffentlicht. Auf Namen von Teammitgliedern und externen Personen habe ich verzichtet.
 
 ## 7. Go-live: SEO, Sicherheit, Betrieb
@@ -94,22 +84,28 @@ Beim Programmieren habe ich Unterstützung von Claude gehabt (siehe Abschnitt 8)
 
 ## 8. Einsatz von KI
 
-Nach den Regeln der FHGR lege ich offen, wo ich KI eingesetzt habe:
-- **Claude Design:** erste Entwürfe der Website nach meinem Pinterest-Moodboard. Die Auswahl der Designs und die Anpassungen mit Prompts habe ich selbst gemacht.
-- **Claude (Chat und Browser-Erweiterung):** Hilfe bei Fragen, beim Coden (Fehlersuche, CSS, PHP), beim Überblick über offene Aufgaben und beim Formulieren von Texten. Mit meiner Freigabe hat Claude auch einzelne Eingaben im WordPress-Backend gemacht, zum Beispiel Alt-Texte und Galerien. Ich habe das Ergebnis jeweils auf der Seite angeschaut.
-- **Von mir:** alle Inhalte (Projekte, Texte, Bilder), die Auswahl des Designs, Logo und Icons (Illustrator) und das Erfassen der meisten Inhalte in WordPress.
+Nach den Regeln der FHGR lege ich offen, wo ich KI eingesetzt habe.
+
+**Claude Design** habe ich für die ersten Entwürfe der Website nach meinem Pinterest-Moodboard genutzt. Die Auswahl der Designs und die Anpassungen mit Prompts habe ich selbst gemacht.
+
+**Claude** hat mir bei Fragen, beim Coden (Fehlersuche, CSS, PHP), beim Überblick über offene Aufgaben und beim Formulieren geholfen. Die Alt-Texte hat Claude mit meiner Freigabe im Backend gemacht und zum Teil einzelne Texte angepasst. Die Inhalte selbst stammen von mir.
+
+**Von mir** sind alle Inhalte (Projekte, Texte, Bilder), die Auswahl des Designs, Logo und Icons (Illustrator) und das Erfassen der meisten Inhalte in WordPress.
 
 ## 9. Learnings
 
-- Ich weiss jetzt, wie ein WordPress-Theme aufgebaut ist und wie ich mit Carbon Fields eigene Felder baue. So pflege ich Projekte im Backend, ohne Code zu ändern.
-- Ein Design wird besser, wenn ich früh Feedback hole. Nach dem Coaching hat es sich deutlich verändert.
-- Weniger Scrollen und klare Titel machen eine Seite übersichtlicher als viel Text und feine Schriften.
+Ich weiss jetzt, wie ein WordPress-Theme aufgebaut ist und wie ich mit Carbon Fields eigene Felder baue. So pflege ich Projekte im Backend, ohne Code zu ändern.
+
+Beim Design habe ich gelernt, wie wichtig früh eingeholtes Feedback ist. Nach dem Coaching hat sich die Seite deutlich verändert. Weniger Scrollen und klare Titel machen sie übersichtlicher als viel Text mit feinen Schriften.
+
+Technisch habe ich diese Dinge mitgenommen:
 - `overflow-x: hidden` sperrt das vertikale Scrollen nicht. Erst `overflow: hidden` hat es im Slider verhindert.
 - Videos muss ich vor dem Hochladen umrechnen. Hochformat 720×1280 mit rund 3 MB pro Reel ist scharf und lädt schnell.
 - Alt-Texte brauchen Zeit, sind aber wichtig für Barrierefreiheit und SEO.
-- Vor dem Go-live gibt es viel zu prüfen. Den Schalter «Suchmaschinen davon abhalten» schalte ich erst ganz am Schluss aus.
-- Aufräumen gehört zum Projekt: ungenutzte Felder, Schriften und CSS-Regeln habe ich am Ende gelöscht.
-- KI hilft mir beim Coden und beim Überblick. Entscheiden, prüfen und testen muss ich selbst.
+
+Vor dem Go-live gibt es viel zu prüfen. Den Schalter «Suchmaschinen davon abhalten» schalte ich erst ganz am Schluss aus. Aufräumen gehört auch dazu: Ungenutzte Felder, Schriften und CSS-Regeln habe ich am Ende gelöscht.
+
+KI hilft mir beim Coden und beim Überblick. Entscheiden, prüfen und testen muss ich aber selbst.
 
 ## 10. Schwierigkeiten
 
