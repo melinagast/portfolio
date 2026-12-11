@@ -39,6 +39,8 @@ Container::make('post_meta', 'Projekt')
                 Field::make('text', 'url', 'URL')->set_attribute('type', 'url')->set_width(60),
             ]),
 
+        Field::make('file', 'pdf', 'Projekt als PDF (Button «PDF ansehen»)')->set_type(['application/pdf'])->set_value_type('url'),
+
         Field::make('image', 'ergebnis_bild', 'Ergebnis-Bild (erstes Bild oben rechts)'),
         Field::make('media_gallery', 'galerie', 'Weitere Bilder (Galerie mit Pfeilen)')
             ->set_type(['image']),
