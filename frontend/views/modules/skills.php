@@ -12,21 +12,21 @@
 
     <div class="skill-cards">
         <?php foreach ($d['gruppen'] as $g) : ?>
-            <article class="skill-card">
-                <h3><?= esc_html($g['titel']) ?></h3>
+            <details class="skill-card">
+                <summary><h3><?= esc_html($g['titel']) ?></h3><span class="count"><?= count($g['punkte']) ?></span></summary>
                 <ul class="tools">
                     <?php foreach ($g['punkte'] as $punkt) : ?><li><?= esc_html($punkt) ?></li><?php endforeach; ?>
                 </ul>
-            </article>
+            </details>
         <?php endforeach; ?>
 
         <?php if (!empty($d['qualis'])) : ?>
-            <article class="skill-card wide">
-                <h3>Qualifikationen</h3>
+            <details class="skill-card wide">
+                <summary><h3>Qualifikationen</h3><span class="count"><?= count($d['qualis']) ?></span></summary>
                 <ul class="tools">
                     <?php foreach ($d['qualis'] as $i) : ?><li><?= esc_html($i['titel']) ?><?php if (!empty($i['jahr'])) : ?><small><?= esc_html($i['jahr']) ?></small><?php endif; ?></li><?php endforeach; ?>
                 </ul>
-            </article>
+            </details>
         <?php endif; ?>
     </div>
 </section>
