@@ -1,8 +1,9 @@
 <?php
 $p = get_project_by_id(get_the_ID());
 $next = get_project_navigation(get_the_ID());
-$has_result = (bool) $p['ergebnis_karten'];
-$has_process = $p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte'];
+// Ist das ganze PDF vorhanden, entfällt «Ergebnis und Prozess» (steht schon im PDF)
+$has_result = !$p['pdf'] && (bool) $p['ergebnis_karten'];
+$has_process = !$p['pdf'] && ($p['prozess_bild'] || $p['prozess_text'] || $p['prozess_schritte']);
 $sub = array_filter([implode(', ', array_column($p['disziplinen'], 'name')), $p['mitarbeit'] ?: '']);
 ?>
 <main data-page="project">
