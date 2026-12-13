@@ -75,12 +75,31 @@ Beim Programmieren habe ich Unterstützung von Claude gehabt (siehe Abschnitt 8)
 
 ## 7. Go-live: SEO, Sicherheit, Betrieb
 
-- **SEO:** Yoast SEO ist eingerichtet, die Sitemap ist erreichbar, ein Favicon ist gesetzt. Die Suchmaschinen-Sperre schalte ich erst am Schluss aus.
-- **Sicherheit:** HTTPS, All-In-One Security, nicht benötigte Plugins und Themes sind gelöscht. Für die Bewertung gibt es einen eigenen Admin-Zugang.
-- **Rechtliches:** Impressum und Datenschutzerklärung.
-- Die Checkliste dazu liegt in `manuals/go-live-checkliste.md`.
+**SEO.** Yoast SEO ist eingerichtet. Yoast AI ist ausgeschaltet. Autoren-, Datums- und Format-Archive sowie die Disziplinen sind nicht in den Suchergebnissen, weil es keine Archivseiten gibt. Jede Seite und jedes Projekt hat einen SEO-Titel und eine Beschreibung. Die `robots.txt`, die Sitemap (`/sitemap_index.xml`) und die `llms.txt` sind erreichbar. Ein Favicon ist gesetzt.
 
-<!-- Noch eintragen, sobald erledigt: Backup (UpdraftPlus), Update-Rhythmus, Lighthouse-Werte -->
+**Sicherheit.** Die Seite läuft über HTTPS. Mit All-In-One Security (AIOS) habe ich diese Massnahmen gesetzt:
+- WP-Version im Quelltext verbergen
+- Benutzernamen nicht abfragbar machen (User-Enumeration blockiert)
+- starke Passwörter erzwingen
+- Login-Sperre nach zu vielen Fehlversuchen und Abmeldung nach 8 Stunden
+- Standarddateien von WordPress löschen, Hotlink-Schutz, PHP-Dateieditor im Backend ausschalten
+- Basis-Firewall, Zugriff auf `debug.log` und Verzeichnislisting sperren
+- Honeypot im Login- und Registrierungsformular
+- Sicherung der `.htaccess`
+
+Zusätzlich habe ich die PHP-Firewall von AIOS eingerichtet und die Regeln für XML-RPC, Kommentare, Abfrage-Strings, Zeichenfilter, 6G/nG und gefälschte Googlebots aktiviert. Die Dateirechte der `wp-config.php` habe ich auf 0640 gesetzt, das Datenbank-Präfix auf einen zufälligen Wert geändert und die Anmeldeseite umbenannt. Vor diesen Änderungen habe ich ein frisches Backup gemacht. Nach jedem Schritt habe ich Startseite, Projekte, Kontaktformular und Login getestet. Der neue Login-Link steht in der Moodle-Abgabe.
+
+Zwei Firewall-Optionen habe ich bewusst nicht aktiviert, weil sie Yoast, den Editor oder das Kontaktformular stören können: die Einschränkung der REST-API und das Sperren von POST-Anfragen ohne User-Agent.
+
+Es sind nur Plugins installiert, die ich brauche (Yoast SEO, Carbon Fields, UpdraftPlus, AIOS), und nur mein Theme. Im Backend gibt es nur meinen Account und den Admin-Zugang `BewertungIM5_HS26` für die Bewertung. Der Passwortschutz auf dem Server (Schutz von Ordnern bei Infomaniak) ist entfernt.
+
+**Backup.** UpdraftPlus sichert die Dateien und die Datenbank jede Woche. Es werden zwei Stände behalten. Als Speicherort dient ein FTP-Ordner (`/backups-updraft`) auf dem Server. Ein erstes Backup lief erfolgreich, die Dateien habe ich in FileZilla geprüft. UpdraftPlus meldete danach, dass geplante WordPress-Aufgaben verspätet sind. Auf einer Seite mit wenig Besuchen laufen sie nicht immer pünktlich. Ich prüfe deshalb, ob die Wochen-Backups wirklich entstehen.
+
+**Rechtliches.** Impressum und Datenschutzerklärung sind vorhanden und verlinkt (siehe Abschnitt 6).
+
+Die Checkliste dazu liegt in `manuals/go-live-checkliste.md`.
+
+<!-- Noch eintragen, sobald erledigt: Update-Rhythmus (z. B. monatlich) und Lighthouse-Werte (Performance, Accessibility, Best Practices, SEO). Danach in Abschnitt 7 einen Absatz «Betrieb» ergänzen. -->
 
 ## 8. Einsatz von KI
 
