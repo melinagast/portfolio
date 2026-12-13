@@ -32,7 +32,7 @@
 ### Allgemeines
 - [x] 🟢 Das Projekt liegt auf GitHub.
 - [x] 🟠 Das Projekt hat ein Favicon.
-- [ ] 🟠 Auto-Updates für Plugins sind aktiviert oder ein Update-Zyklus ist definiert und geplant.
+- [x] 🟠 Auto-Updates für Plugins sind aktiviert oder ein Update-Zyklus ist definiert und geplant.
 
 ### Final Touches
 - [x] 🔴 Basic-Auth ist entfernt.
@@ -61,7 +61,7 @@
 - [x] Plugin Installieren (Suchbegriff: All-In-One Security)
 - [x] Erst-Konfiguration überspringen
 - [x] Settings > .htaccess file > `Backup .htaccess file`
-- [ ] Settings > wp-config.php file > `Backup wp-config.php file`
+- [x] Settings > wp-config.php file > `Backup wp-config.php file`
 - [x] Settings > WP version info > **Aktivieren**
 - [x] User Security > User Accounts > **User `admin` umbenennen wenn der existiert**
 - [x] User Security > User Accounts > **Display-Name soll nicht Login-Name sein**

@@ -99,7 +99,9 @@ Es sind nur Plugins installiert, die ich brauche (Yoast SEO, Carbon Fields, Updr
 
 Die Checkliste dazu liegt in `manuals/go-live-checkliste.md`.
 
-<!-- Noch eintragen, sobald erledigt: Update-Rhythmus (z. B. monatlich) und Lighthouse-Werte (Performance, Accessibility, Best Practices, SEO). Danach in Abschnitt 7 einen Absatz «Betrieb» ergänzen. -->
+**Betrieb.** Einmal im Monat prüfe ich Updates für WordPress und die Plugins. Vorher mache ich ein Backup, danach teste ich Startseite, Projekte, Kontaktformular und Login. Dringende Sicherheitsupdates mache ich sofort.
+
+<!-- Noch eintragen, sobald das neue Portrait drin ist: Lighthouse-Werte (Mobil und Desktop; Leistung, Barrierefreiheit, Best Practices, SEO) als Satz in den Absatz «Betrieb». -->
 
 ## 8. Einsatz von KI
 
