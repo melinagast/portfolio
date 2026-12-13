@@ -83,7 +83,7 @@
 - [x] Firewall > .htaccess rules > Basic Firewall settings > **Aktivieren**
 - [x] Firewall > .htaccess rules > Block debug log > **Aktivieren**
 - [x] Firewall > .htaccess rules > Listing directory content > **Aktivieren**
-- [x] Brute Force > Rename Login Page > **Aktivieren und neuer Pfad notieren** (Pfad: `mg-login`)
+- [x] Brute Force > Rename Login Page > **Aktivieren und neuer Pfad notieren**
 - [x] Brute Force > Honey Pot > **Beide aktivieren**
 
 ### Updraft-Plus
