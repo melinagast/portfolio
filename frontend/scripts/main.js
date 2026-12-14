@@ -51,11 +51,12 @@ document.querySelectorAll('form[data-contact]').forEach((f) => {
     e.preventDefault()
     if (!f.checkValidity()) return f.reportValidity()
     const data = new FormData(f)
+    // getAttribute statt f.action: das versteckte Feld name="action" überdeckt sonst die Eigenschaft f.action
     data.append('ajax', '1')
     button.disabled = true
     show('Wird gesendet …', false)
     try {
-      const res = await fetch(f.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      const res = await fetch(f.getAttribute('action'), { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       const json = await res.json()
       const text = (json && json.data && json.data.message) || 'Das hat leider nicht geklappt. Bitte versuch es später nochmals.'
       show(text, !(json && json.success))
