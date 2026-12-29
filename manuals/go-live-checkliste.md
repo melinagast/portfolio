@@ -22,7 +22,7 @@
 - [x] 🟠 Ich habe [Updraft-Plus](#updraft-plus) installiert und konfiguriert.
 
 ### Performance
-- [ ] 🟠 Ich habe mit Google Lighthouse einen Performance-Check durchgeführt und wo nötig Optimierungen vorgenommen.
+- [x] 🟠 Ich habe mit Google Lighthouse einen Performance-Check durchgeführt und wo nötig Optimierungen vorgenommen.
 
 ### Rechtliches
 - [x] 🔴 Die Webseite hat ein korrektes Impressum. [Mehr zur Impressumspflicht](https://www.hostpoint.ch/blog/impressumspflicht-f%C3%BCr-websites/)

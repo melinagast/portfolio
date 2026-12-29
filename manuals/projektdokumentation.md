@@ -101,7 +101,7 @@ Die Checkliste dazu liegt in `manuals/go-live-checkliste.md`.
 
 **Betrieb.** Einmal im Monat prüfe ich Updates für WordPress und die Plugins. Vorher mache ich ein Backup, danach teste ich Startseite, Projekte, Kontaktformular und Login. Dringende Sicherheitsupdates mache ich sofort.
 
-<!-- Noch eintragen, sobald das neue Portrait drin ist: Lighthouse-Werte (Mobil und Desktop; Leistung, Barrierefreiheit, Best Practices, SEO) als Satz in den Absatz «Betrieb». -->
+Am 29.12.2026 habe ich die Startseite mit Google Lighthouse geprüft. Mobil: Leistung 93, Barrierefreiheit 97, Best Practices 100, SEO 100. Desktop: Leistung 100, Barrierefreiheit 97, Best Practices 100, SEO 100. Weitere Optimierungen waren aus meiner Sicht nicht nötig.
 
 ## 8. Einsatz von KI
 
