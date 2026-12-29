@@ -48,7 +48,7 @@ Inhalte im Backend:
 - **Arbeitsfeld** (Custom Post Type) für die Arbeitsfelder.
 - **Disziplin** (Taxonomie) als Filter bei den Projekten.
 - **Module** pro Seite (Hero, Teaser, Zeitleiste, Textblock, Kontaktformular und weitere), die ich im Backend zusammenstelle.
-- **Globales** für Kontaktdaten und Portrait.
+- **Globales** für Kontaktdaten und Portrait. Das Portrait tausche ich dort mit einem Klick aus, ohne Code zu ändern.
 
 Besonderheiten:
 - Die Projektseite hat einen Slider für Bilder, Dokumentseiten und Videos mit Pfeilen und Punkten. Hochformat-Videos werden im Hochformat gezeigt. Videos starten per Klick.
@@ -75,7 +75,7 @@ Beim Programmieren habe ich Unterstützung von Claude gehabt (siehe Abschnitt 8)
 
 ## 7. Go-live: SEO, Sicherheit, Betrieb
 
-**SEO.** Yoast SEO ist eingerichtet. Yoast AI ist ausgeschaltet. Autoren-, Datums- und Format-Archive sowie die Disziplinen sind nicht in den Suchergebnissen, weil es keine Archivseiten gibt. Jede Seite und jedes Projekt hat einen SEO-Titel und eine Beschreibung. Die `robots.txt`, die Sitemap (`/sitemap_index.xml`) und die `llms.txt` sind erreichbar. Ein Favicon ist gesetzt.
+**SEO.** Yoast SEO ist eingerichtet. Yoast AI ist ausgeschaltet. Autoren-, Datums- und Format-Archive sowie die Disziplinen sind nicht in den Suchergebnissen, weil es keine Archivseiten gibt. Jede Seite und jedes Projekt hat einen SEO-Titel und eine Beschreibung. Die `robots.txt`, die Sitemap (`/sitemap_index.xml`) und die `llms.txt` sind erreichbar. Ein Favicon ist gesetzt. Als Website-Bild (Vorschau beim Teilen des Links) ist ein Portrait von mir hinterlegt. Die Seite ist in der Google Search Console bestätigt, die Sitemap ist eingereicht, und bei der Google-Suche nach meinem Namen erscheint sie als erstes Ergebnis.
 
 **Sicherheit.** Die Seite läuft über HTTPS. Mit All-In-One Security (AIOS) habe ich diese Massnahmen gesetzt:
 - WP-Version im Quelltext verbergen
@@ -111,6 +111,8 @@ Nach den Regeln der FHGR lege ich offen, wo ich KI eingesetzt habe.
 
 **Claude** hat mir bei Fragen, beim Coden (Fehlersuche, CSS, PHP), beim Überblick über offene Aufgaben und beim Formulieren geholfen. Die Alt-Texte hat Claude mit meiner Freigabe im Backend gemacht und zum Teil einzelne Texte angepasst. Die Inhalte selbst stammen von mir.
 
+Beim Portrait habe ich den Hintergrund selbst mit der Mac-Funktion «Hintergrund entfernen» entfernt. Claude hat die Freisteller zugeschnitten, verkleinert, hochgeladen und das Website-Bild für die Link-Vorschau zusammengesetzt.
+
 **Von mir** sind alle Inhalte (Projekte, Texte, Bilder), die Auswahl des Designs, Logo und Icons (Illustrator) und das Erfassen der meisten Inhalte in WordPress.
 
 ## 9. Learnings
@@ -134,6 +136,7 @@ KI hilft mir beim Coden und beim Überblick. Entscheiden, prüfen und testen mus
 - **Bilder:** Am Anfang hatten sie weisse Ränder.
 - **Videos:** Sie waren verzogen, oben und unten abgeschnitten und in schlechter Qualität (540×960). Ich habe sie aus den Originalen neu umgerechnet und die Darstellung in CSS angepasst.
 - **Slider:** Das Bild hat vertikal gescrollt. Die Punkte sassen teils im Bild und teils auf leerer Fläche. Jetzt sind sie überall unter dem Bild.
+- **Kontaktformular:** Nach dem Go-live ging das Absenden nicht. Ein verstecktes Feld mit dem Namen «action» hat im Skript die Adresse des Formulars überdeckt. Ich habe das Skript angepasst und das Formular danach getestet.
 - **Design:** Nach dem Coaching musste ich das Design in mehreren Runden überarbeiten.
 
 ## 11. Ressourcen

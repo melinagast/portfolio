@@ -8,7 +8,7 @@
 
 ### SEO
 - [x] 🟠 Ich habe [Yoast SEO](#yoast-seo) installiert, aktiviert und konfiguriert.
-- [ ] 🔴 Ich erlaube in den Einstellungen das Crawlen der Webseite (Einstellungen > Lesen).
+- [x] 🔴 Ich erlaube in den Einstellungen das Crawlen der Webseite (Einstellungen > Lesen).
 - [x] 🔴 Ich habe eine korrekte robots.txt Datei. 
 - [x] 🟠 Ich habe eine korrekte sitemap.xml Datei.
 - [x] 🟢 Ich habe eine korrekte llms.txt Datei.
@@ -45,8 +45,8 @@
 
 - [x] Installieren (Suchbegriff: Yoast SEO)
 - [x] Yoast AI deaktivieren (Einstellungen)
-- [ ] Website-Grundlagen ausfüllen (v.a. Bild)
-- [ ] Umarbeitung der Titel erzwingen > aktivieren
+- [x] Website-Grundlagen ausfüllen (v.a. Bild)
+- [x] Umarbeitung der Titel erzwingen > nicht nötig, die Titel sind schon korrekt
 - [x] Zeige Projektkategorien in den Suchergebnissen > deaktivieren, weil keine Archiv-Pages
 - [x] autoren-Archive, Datums-Archive & Format-Archive deaktivieren
 - [x] Seiten: SEO-Titel & Beschreibung

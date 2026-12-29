@@ -71,6 +71,7 @@ Zugangsdaten und die Datei `.vscode/sftp.json` gehören nicht ins Repository.
 - In der `sftp.json` musste ich den Port auf 21 umstellen, sonst ging der Upload nicht. Es hat eine Weile gedauert, bis ich das herausgefunden hatte.
 - Der Slider hat im Bild vertikal gescrollt, und die Videos waren oben und unten abgeschnitten. Ausserdem war die Qualität der Reels schlecht. Ich habe CSS und Videoformat angepasst, bis es stimmte.
 - Die Punkte des Sliders sassen teils im Bild und teils auf leerer Fläche. Ich habe sie überall unter das Bild gesetzt.
+- Nach dem Go-live ging das Kontaktformular nicht: Ein verstecktes Feld namens «action» hat im Skript die Adresse des Formulars überdeckt. Ich habe das Skript angepasst und getestet.
 - Unbenutzte Felder, Schriften und CSS-Regeln aus früheren Versionen habe ich am Ende aufgeräumt.
 
 ## Ressourcen
